@@ -10,15 +10,15 @@ export const homeServiceShowcases = [
     samples: [
       {
         name: 'Ceremony Glow',
-        before: '/assets/img/wedding/before-1.jpg',
-        after: '/assets/img/wedding/after-1.jpg',
-        detail: '/assets/img/wedding/after-1.jpg',
-      },
-      {
-        name: 'Bride Portrait',
         before: '/assets/img/wedding/before-2.jpg',
         after: '/assets/img/wedding/after-2.jpg',
         detail: '/assets/img/wedding/after-2.jpg',
+      },
+      {
+        name: 'Bride Portrait',
+        before: '/assets/img/wedding/before-3.jpg',
+        after: '/assets/img/wedding/after-3.jpg',
+        detail: '/assets/img/wedding/after-3.jpg',
       },
       // {
       //   name: 'Evening Finish',
@@ -119,6 +119,29 @@ export const homeServiceShowcases = [
       //   after: '/assets/img/Product/after-4.jpg',
       //   detail: '/assets/img/Product/after-4.jpg',
       // },
+    ],
+  },
+  {
+    id: 'real-estate',
+    label: 'Real Estate',
+    cover: '/assets/img/real-estate/after-1.jpeg',
+    eyebrow: 'Real Estate Photo Editing',
+    title: 'Clean real estate editing for brighter interiors, balanced windows, and listing-ready property images.',
+    description: 'Built for property photographers who need consistent edits that make interiors and exteriors look polished, natural, and ready to publish.',
+    includes: ['HDR Blending', 'Window Pull', 'Sky Replacement', 'Exposure Correction', 'Color Balance', 'Perspective Correction'],
+    samples: [
+      {
+        name: 'Interior Balance',
+        before: '/assets/img/real-estate/before-1.jpeg',
+        after: '/assets/img/real-estate/after-1.jpeg',
+        detail: '/assets/img/real-estate/after-1.jpeg',
+      },
+      {
+        name: 'Listing Finish',
+        before: '/assets/img/real-estate/before-2.jpeg',
+        after: '/assets/img/real-estate/after-2.jpeg',
+        detail: '/assets/img/real-estate/after-2.jpeg',
+      },
     ],
   },
 ]

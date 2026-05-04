@@ -77,6 +77,38 @@ export default function SiteHeader({
           width: 100%;
           height: auto;
           display: block;
+          transform-origin: center;
+          will-change: transform;
+          animation: siteHeaderLogoIntro 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+        }
+        @keyframes siteHeaderLogoIntro {
+          0% {
+            transform: scale(0.82);
+          }
+          24% {
+            transform: scale(1.14);
+          }
+          40% {
+            transform: scale(0.96);
+          }
+          54% {
+            transform: scale(1.04);
+          }
+          68% {
+            transform: translateX(-2px) rotate(-4deg) scale(1.02);
+          }
+          76% {
+            transform: translateX(2px) rotate(4deg) scale(1.02);
+          }
+          84% {
+            transform: translateX(-1px) rotate(-2deg) scale(1.01);
+          }
+          92% {
+            transform: translateX(1px) rotate(2deg) scale(1.005);
+          }
+          100% {
+            transform: translateX(0) rotate(0) scale(1);
+          }
         }
         .site-header-toggle {
           width: auto;
@@ -336,6 +368,11 @@ export default function SiteHeader({
         @media (max-width: 991.98px) {
           .site-header-slot {
             margin-top: 1.15rem;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .site-header-brand-logo {
+            animation: none;
           }
         }
         @media (max-width: 767.98px) {

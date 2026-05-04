@@ -87,9 +87,8 @@ export default function HomePage() {
             position: relative;
             overflow: hidden;
             display: flex;
-            align-items: center;
-            min-height: clamp(38rem, 92vh, 56rem);
-            padding: 2rem 0 5rem;
+            align-items: flex-start;
+            padding: 0.75rem 0 2rem;
             background:
               radial-gradient(circle at 14% 18%, rgba(245, 147, 0, 0.16) 0%, rgba(245, 147, 0, 0) 34%),
               radial-gradient(circle at 82% 16%, rgba(17, 17, 17, 0.08) 0%, rgba(17, 17, 17, 0) 28%),
@@ -125,44 +124,43 @@ export default function HomePage() {
             position: relative;
             z-index: 1;
             width: 100%;
-            max-width: 72rem;
             margin: 0 auto;
           }
           .hero-copy-block {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: clamp(34rem, 82vh, 50rem);
+            justify-content: flex-start;
+            gap: 0.65rem;
             text-align: center;
             animation: heroFadeUp 0.9s ease both;
           }
           .hero-company {
-            margin: 0 0 1.15rem;
+            margin: 0;
             color: #111111;
-            font-size: clamp(3rem, 7.4vw, 6.4rem);
+            font-size: 70px;
             font-weight: 700;
-            line-height: 0.92;
+            line-height: 0.98;
             letter-spacing: -0.05em;
             text-wrap: balance;
           }
           .hero-headline {
-            max-width: 48rem;
-            margin: 0 0 1.2rem;
+            max-width: 64rem;
+            margin: 0;
             color: #262626;
-            font-size: clamp(1.45rem, 2.35vw, 2.1rem);
+            font-size: 20px;
             font-weight: 600;
-            line-height: 1.28;
+            line-height: 1.18;
             letter-spacing: -0.02em;
             text-wrap: balance;
           }
           .hero-description {
-            max-width: 42rem;
+            max-width: 48rem;
             margin: 0;
             color: #5b5b5b;
-            font-size: clamp(1rem, 1.4vw, 1.14rem);
-            line-height: 1.85;
-            text-wrap: balance;
+            font-size: 14PX;
+            line-height: 1.68;
+            text-wrap: auto;
           }
           .hero-actions {
             display: flex;
@@ -170,10 +168,10 @@ export default function HomePage() {
             gap: 0.9rem;
             justify-content: center;
             align-items: center;
-            margin-top: 1.9rem;
+            margin-top: 1rem;
           }
           .hero-meta {
-            margin-top: 1rem;
+            margin-top: 0.4rem;
             color: #6d7179;
             font-size: 0.82rem;
             font-weight: 700;
@@ -231,14 +229,15 @@ export default function HomePage() {
           }
           .hero-video-shell {
             width: 100%;
-            margin-top: 1rem;
+            // max-width: 48rem;
+            margin: 0.8rem auto 0;
             animation: heroFadeUp 1.05s ease 0.12s both;
           }
           .hero-video-frame {
             position: relative;
             overflow: hidden;
             aspect-ratio: 16 / 9;
-            border-radius: 2rem;
+            border-radius: 1.4rem;
             background: #0f0f10;
             box-shadow: 0 30px 64px rgba(20, 14, 17, 0.16);
           }
@@ -566,25 +565,35 @@ export default function HomePage() {
             font-size: 0.74rem;
             font-weight: 600;
           }
+          @media (min-width: 992px) {
+            .hero-company,
+            .hero-headline {
+              white-space: nowrap;
+            }
+          }
           @media (max-width: 767.98px) {
             .hero-section {
-              min-height: auto;
-              padding-top: 1.5rem;
-              padding-bottom: 4rem;
+              padding-top: 0.5rem;
+              padding-bottom: 2.5rem;
             }
             .hero-copy-block {
-              min-height: auto;
-              padding-top: 1rem;
+              gap: 0.55rem;
+              padding-top: 0.35rem;
             }
             .hero-company {
-              font-size: clamp(2.7rem, 14vw, 4.2rem);
+              font-size: clamp(2.35rem, 11.5vw, 3.7rem);
+              line-height: 0.94;
+              white-space: normal;
             }
             .hero-headline {
-              font-size: clamp(1.3rem, 6vw, 1.75rem);
+              max-width: 100%;
+              font-size: clamp(1.08rem, 4.9vw, 1.45rem);
+              line-height: 1.24;
+              white-space: normal;
             }
             .hero-description {
               font-size: 0.95rem;
-              line-height: 1.75;
+              line-height: 1.62;
             }
             .hero-actions {
               width: 100%;
@@ -600,10 +609,11 @@ export default function HomePage() {
               width: 100%;
             }
             .hero-video-shell {
-              margin-top: 1.5rem;
+              max-width: 100%;
+              margin-top: 1rem;
             }
             .hero-video-frame {
-              border-radius: 1.5rem;
+              border-radius: 1.1rem;
             }
             .service-compare-stage {
               border-radius: 16px;
@@ -815,9 +825,11 @@ export default function HomePage() {
                               <div className={`service-preview-copy ${previewThumb ? 'has-thumb' : ''}`}>
                                 <div className="d-flex align-items-start justify-content-between gap-2 mb-1">
                                   <p className="text-uppercase fw-bold fs--2 mb-0 text-warning">Preview {index + 1}</p>
-                                  <span className={`service-preview-status text-uppercase fw-bold fs--2 flex-shrink-0 ${isActive ? 'text-white' : 'text-dark'}`}>{isActive ? 'Selected' : 'Open'}</span>
+                                  {!isActive ? (
+                                    <span className="service-preview-status text-uppercase fw-bold fs--2 flex-shrink-0 text-dark">Open</span>
+                                  ) : null}
                                 </div>
-                                <h4 className="fs-1 mb-1">{sample.name}</h4>
+                                <h4 className={`fs-1 mb-1 ${isActive ? 'text-white' : 'text-dark'}`}>{sample.name}</h4>
                                 <p className={`mb-0 fs--2 ${isActive ? 'text-200' : 'text-300'}`}>{isActive ? 'Loaded in the comparison slider now.' : 'Tap to compare this edit.'}</p>
                               </div>
                             </div>
